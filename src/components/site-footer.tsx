@@ -202,6 +202,7 @@ function FooterLinkColumn({
           <li key={`${link.href}-${link.label}`}>
             <Link
               href={link.href}
+              prefetch={false}
               className="text-muted-foreground text-sm transition-colors hover:text-primary"
             >
               {link.label}

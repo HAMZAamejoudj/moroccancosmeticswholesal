@@ -13,8 +13,6 @@ import { SiteLayout } from "@/components/site-layout";
 import { routing } from "@/i18n/routing";
 import { catalogProducts } from "@/lib/products";
 
-export const instant = false;
-
 export async function generateMetadata({
   params,
 }: {

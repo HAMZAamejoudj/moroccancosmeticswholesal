@@ -11,7 +11,7 @@ import { benefitGuides } from "@/lib/benefits";
 import { getLocalizedBenefitGuide } from "@/lib/benefits-localize";
 import { entityMetadata } from "@/lib/seo";
 
-export const instant = false;
+export const dynamicParams = false;
 
 type BenefitPageProps = {
   params: Promise<{ locale: string; slug: string }>;

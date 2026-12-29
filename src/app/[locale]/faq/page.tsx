@@ -13,8 +13,6 @@ import { routing } from "@/i18n/routing";
 import type { FaqSection } from "@/lib/faq";
 import { SITE } from "@/lib/constants";
 
-export const instant = false;
-
 export async function generateMetadata({
   params,
 }: {

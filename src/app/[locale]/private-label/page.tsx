@@ -20,8 +20,6 @@ import { SITE } from "@/lib/constants";
 import { privateLabelProductSlugs } from "@/lib/private-label";
 import { getProductBySlug } from "@/lib/products";
 
-export const instant = false;
-
 export async function generateMetadata({
   params,
 }: {

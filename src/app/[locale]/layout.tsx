@@ -29,7 +29,7 @@ const siteUrl = "https://www.moroccancosmeticswholesale.com";
 
 type LocaleLayoutProps = LayoutProps<"/[locale]">;
 
-export const instant = false;
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -85,6 +85,10 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
 
   setRequestLocale(locale);
   const messages = await getMessages();
+  const clientMessages = {
+    nav: messages.nav,
+    catalogModal: messages.catalogModal,
+  };
   const dir = localeDir(locale);
 
   return (
@@ -94,7 +98,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
       className={`${dmSans.variable} ${chivo.variable} ${cairo.variable} scroll-smooth h-full antialiased ${locale === "ar" ? "font-arabic" : ""}`}
     >
       <body className="min-h-full flex flex-col">
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider messages={clientMessages}>
           {children}
           <Toaster richColors closeButton position="top-right" />
           <WhatsAppFloatingButton />

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import type { LucideIcon } from "lucide-react";
 import { Check, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { hasLocale } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
 import { ContactForm } from "@/components/contact/contact-form";
 import { SiteLayout } from "@/components/site-layout";
@@ -11,8 +11,6 @@ import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { SITE } from "@/lib/constants";
 import { pageMetadata } from "@/lib/seo";
-
-export const instant = false;
 
 export async function generateMetadata({
   params,
@@ -36,8 +34,11 @@ export default async function ContactPage({
   }
   setRequestLocale(locale);
 
-  const t = await getTranslations("contact");
-  const tNav = await getTranslations("nav");
+  const [t, tNav, messages] = await Promise.all([
+    getTranslations("contact"),
+    getTranslations("nav"),
+    getMessages(),
+  ]);
 
   return (
     <SiteLayout>
@@ -143,7 +144,11 @@ export default async function ContactPage({
             <p className="text-muted-foreground mb-6 text-sm leading-relaxed sm:text-base">
               {t("formIntro")}
             </p>
-            <ContactForm />
+            <NextIntlClientProvider locale={locale} messages={{ contact: messages.contact }}>
+              <NextIntlClientProvider messages={{ contact: messages.contact }}>
+              <ContactForm />
+            </NextIntlClientProvider>
+            </NextIntlClientProvider>
           </article>
         </div>
       </section>

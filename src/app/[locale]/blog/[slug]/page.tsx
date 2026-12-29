@@ -11,7 +11,7 @@ import { getLocalizedBlogPost } from "@/lib/blog-localize";
 import { routing } from "@/i18n/routing";
 import { entityMetadata } from "@/lib/seo";
 
-export const instant = false;
+export const dynamicParams = false;
 
 type BlogPostPageProps = {
   params: Promise<{ locale: string; slug: string }>;

@@ -11,8 +11,6 @@ import { SiteLayout } from "@/components/site-layout";
 import { getLocalizedBlogPosts } from "@/lib/blog-localize";
 import { routing } from "@/i18n/routing";
 
-export const instant = false;
-
 export async function generateMetadata({
   params,
 }: {

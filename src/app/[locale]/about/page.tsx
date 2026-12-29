@@ -21,8 +21,6 @@ import {
   aboutStats,
 } from "@/lib/about";
 
-export const instant = false;
-
 export async function generateMetadata({
   params,
 }: {
